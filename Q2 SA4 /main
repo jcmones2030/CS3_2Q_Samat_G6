@@ -1,0 +1,87 @@
+#Add import statements
+from Sadorra import Playlist
+from De Dios import Song
+
+#This begins the execution of the program
+def main():
+    my_playlist = Playlist("Spotify Playlist")
+    
+    #Without 'while True', the program would shut down if you picked an option.
+    while True:
+        print("\n" + "=" * 15)
+        print("SPOTIFY PLAYLIST")
+        print("\n" + "=" * 15)
+        print(" 1) Add song")
+        print(" 2) Get song details")
+        print(" 3) Get all songs")
+        print(" 4) Remove song")
+        print( "5) Exit playlist")
+        print("-" * 15)
+        
+        choice = input("Choose (1-5): ").strip()
+        
+        if choice == '1':
+            print("--- Add song ---")
+            title = input("Enter title: ")
+            artist = input("Enter artist: ")
+            album = input("Enter album: ")
+            duration = input("Enter duration (e.g. 10:13): ")
+            language = input("Enter language: ")
+            
+            #Adding song into playlist
+            new_song = Song(title, artist, album, duration, language)
+            my_playlist.add(new_song)
+            print(f"All done! '{title}' by '{artist}' has been added to the playlist.")
+            
+        elif choice == '2':
+            print("\n--- Get song details ---")
+            title = input("Enter the title of the song: ")
+            songdetails = my_playlist.getBy(title)
+            
+            if songdetails:
+                print(f"[Record Found]")
+                print(f"Title: {songdetails.title}")
+                print(f"Artist: {songdetails.artist}")
+                print(f"Album: {songdetails.album}")
+                print(f"Duration: {songdetails.duration}")
+                print(f"Language: {songdetails.language}")
+            else:
+                print(f"'{title}' does not exist in the playlist.")
+                
+        elif choice == '3':
+            print(f"--- Get all songs in playlist (Total: {my_playlist.count()}) ---")
+            songs = my_playlist.getAll()
+            
+            if not songs:
+                print("This playlist does not contain any songs.")
+            else:
+                for idx, song in enumerate(songs, 1):
+                    print(f"{idx}. {song}")
+                    
+        elif choice == '4':
+            print("--- Remove song ---")
+            title = input("Enter the title of the song to remove: ")
+            
+            #Confirm choice before deleting
+            confirm = input(f"Are you sure you want to delete '{title}'? (y/n): ").strip().lower()
+            if confirm == "y":
+                removed = my_playlist.removeBy(title)
+                if removed:
+                    print(f"'{title}' has been successfully removed from the playlist.")
+                else:
+                    print(f"'{title}' does not exist in the playlist therefore it cannot be removed.")
+            elif confirm == "n":
+                print("Cancelling removal.")
+            else:
+                print("Invalid! Choose between y and n.")
+                
+        elif choice == '5':
+            print("Leaving Spotify playlist. Have a great day!")
+            break
+        
+        else:
+            print("Invalid choice. Enter a number between 1 and 5.")
+
+#The main() function must run if only if the executing this specific file    
+if __name__ == "__main__":
+    main()
