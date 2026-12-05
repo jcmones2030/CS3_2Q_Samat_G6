@@ -1,6 +1,6 @@
 #Add import statements
 from Sadorra import Playlist
-from De Dios import Song
+from DeDios import Song
 
 #This begins the execution of the program
 def main():
